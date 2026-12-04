@@ -2,195 +2,515 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Tacos al Pastor Fonseca · muestra de página</title>
+<meta name="theme-color" content="#141110">
+<title>Tacos al Pastor Fonseca · tacos al pastor en Av. México · muestra de página</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton:wght@400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="fotos/noche.jpg">
 <style>
-:root{--f:#F4E9DA;--t:#1B1B1B;--a:#D9541E;--ft:'Anton',serif;--fb:'Figtree',system-ui,sans-serif}
+/* Tacos al Pastor Fonseca — muestra de Vonoa Web. Tres colores: la noche, la tortilla y el naranja del trompo. */
+
+:root{
+  --carbon:#141110; --crema:#f3eadb; --rojo:#f2551d; --sobre:#141110; --cinta-t:#141110;
+  --display:'Big Shoulders Display',Impact,sans-serif; --serif:'Instrument Serif',Georgia,serif; --texto:'Inter Tight',system-ui,sans-serif;
+  --dw:900; --dt:uppercase; --dls:.005em; --radio:6px;
+  --pad:clamp(20px,5vw,64px);
+  --linea:color-mix(in srgb,var(--crema) 20%,transparent);
+  --linea-o:color-mix(in srgb,var(--carbon) 16%,transparent);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--f);color:var(--t);font-family:var(--fb);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--carbon);color:var(--crema);font-family:var(--texto);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
-.aviso{background:var(--t);color:var(--f);font-size:12.5px;text-align:center;padding:7px 14px;letter-spacing:.02em}
-.aviso b{color:var(--a)}
-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:color-mix(in srgb,var(--f) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--t) 10%,transparent)}
-.logo{font-family:var(--ft);font-weight:400;font-size:20px;letter-spacing:.01em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;font:600 16px var(--fb);padding:14px 22px;cursor:pointer;text-decoration:none;min-height:48px}
-.btn.p{background:var(--a);color:#fff}
-.btn.s{background:transparent;color:var(--t);box-shadow:inset 0 0 0 2px var(--t)}
-.btn.chico{padding:9px 16px;min-height:40px;font-size:14.5px}
-.hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-out both}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 25%,rgba(0,0,0,.78) 100%)}
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero .in{position:relative;z-index:2;padding:28px 22px 34px;max-width:720px}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.92;margin-bottom:12px}
-h1{font-family:var(--ft);font-weight:400;font-size:clamp(40px,11vw,76px);line-height:1;letter-spacing:-.01em;margin-bottom:14px}
-.hero p{font-size:18px;max-width:34ch;opacity:.95;margin-bottom:20px}
-.estrellas{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:999px;padding:7px 14px;font-size:14.5px;margin-bottom:20px}
-.estrellas b{color:#FFD36B}
-.hero .acciones{display:flex;gap:10px;flex-wrap:wrap}
-.hero .btn.s{color:#fff;box-shadow:inset 0 0 0 2px #fff}
-section{padding:56px 22px;max-width:760px;margin:0 auto}
-h2{font-family:var(--ft);font-weight:400;font-size:clamp(30px,8vw,44px);line-height:1.05;margin-bottom:8px}
-.lead{opacity:.75;margin-bottom:26px}
-.lista{display:grid;gap:12px}
-.item{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-radius:18px;padding:16px 16px 16px 20px;box-shadow:0 1px 0 color-mix(in srgb,var(--t) 8%,transparent);transition:box-shadow .2s,transform .2s}
-.item.on{box-shadow:inset 0 0 0 2px var(--a);transform:translateY(-1px)}
-.item h3{font-size:18px;font-weight:700;line-height:1.2}
-.item small{display:block;font-size:14px;opacity:.62;margin-top:2px}
-.cont{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.cont button{width:42px;height:42px;border-radius:50%;border:0;background:color-mix(in srgb,var(--t) 8%,transparent);color:var(--t);font:600 22px var(--fb);cursor:pointer}
-.cont button.mas{background:var(--a);color:#fff}
-.cont span{min-width:26px;text-align:center;font-weight:700;font-size:18px}
-.elige{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--t) 30%,transparent);flex-shrink:0;display:grid;place-items:center;color:#fff;font-size:15px}
-.item.on .elige{background:var(--a);box-shadow:none}
-.item.on .elige::after{content:"✓"}
-.opciones{margin-top:26px}
-.opciones h3{font-size:16px;margin-bottom:10px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:0;border-radius:999px;padding:10px 16px;min-height:44px;font:600 15px var(--fb);background:#fff;color:var(--t);cursor:pointer;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t) 18%,transparent)}
-.chip.on{background:var(--t);color:var(--f);box-shadow:none}
-.galeria{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 22px;max-width:760px;margin:0 auto}
-.galeria img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
-.galeria img:only-child{grid-column:1/-1;aspect-ratio:16/10}
-.historia{display:grid;gap:14px}
-.historia .ano{font-family:var(--ft);font-weight:400;font-size:clamp(56px,18vw,120px);line-height:.9;color:var(--a)}
-.historia p{font-size:19px;max-width:40ch}
-blockquote{margin-top:26px;padding:22px;border-radius:18px;background:var(--t);color:var(--f);font-size:19px;line-height:1.4}
-blockquote cite{display:block;margin-top:10px;font-size:13px;font-style:normal;opacity:.7}
-.donde{background:#fff;border-radius:22px;padding:24px;display:grid;gap:14px}
-.donde .fila{display:flex;gap:12px;align-items:flex-start}
-.donde .ico{width:24px;flex-shrink:0;color:var(--a)}
-.pie{text-align:center;font-size:13px;opacity:.65;padding:30px 22px 20px;max-width:560px;margin:0 auto}
-.pie a{color:inherit}
-.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--t);color:var(--f);border-radius:20px;padding:12px 12px 12px 20px;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.barra.ver{transform:none}
-.barra b{display:block;font-size:17px}
-.barra small{opacity:.7;font-size:13px}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
-.modal.ver{display:flex}
-.hoja{width:100%;max-width:480px;background:#ECE5DD;border-radius:24px 24px 0 0;overflow:hidden;animation:sube .35s cubic-bezier(.2,.8,.2,1)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grano 1s steps(6) infinite}
+@keyframes grano{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.etiqueta{font-family:var(--texto);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+.d{font-family:var(--display);font-weight:var(--dw);text-transform:var(--dt);letter-spacing:var(--dls)}
+
+.aviso{position:relative;z-index:60;background:#000;color:#bdb3a6;font-size:11.5px;text-align:center;padding:6px 14px;letter-spacing:.02em}
+.aviso b{color:#fff;font-weight:600}
+header{position:fixed;left:0;right:0;top:28px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);transition:background .35s,top .35s}
+header.solido{top:0;background:color-mix(in srgb,var(--carbon) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.marca{font-size:22px;text-decoration:none;line-height:1}
+.marca i{font-family:var(--serif);font-style:italic;color:var(--rojo);margin-left:2px}
+nav{display:flex;align-items:center;gap:22px}
+nav a.ir{font-size:14px;text-decoration:none;opacity:.85}
+nav a.ir:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:var(--radio-pill,999px);cursor:pointer;text-decoration:none;font-weight:600;font-size:15px;padding:12px 20px;min-height:46px;transition:transform .2s,filter .2s}
+.pill:active{transform:scale(.97)}
+.pill.rojo{background:var(--rojo);color:var(--sobre)}
+.pill.rojo:hover{filter:brightness(1.08)}
+.pill.linea{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--crema) 45%,transparent)}
+.pill .n{display:none;min-width:22px;height:22px;border-radius:11px;background:var(--sobre);color:var(--rojo);font-size:13px;place-items:center;padding:0 6px}
+.pill .n.si{display:inline-grid}
+@media (max-width:640px){nav a.ir{display:none}}
+
+.portada{position:relative;height:calc(100svh - 48px);min-height:620px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.portada .foto{position:absolute;inset:0}
+.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:45% 50%;transform-origin:50% 60%}
+.portada::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,color-mix(in srgb,var(--carbon) 55%,transparent) 0%,color-mix(in srgb,var(--carbon) 5%,transparent) 30%,color-mix(in srgb,var(--carbon) 35%,transparent) 60%,color-mix(in srgb,var(--carbon) 96%,transparent) 100%)}
+.portada .in{position:relative;z-index:2;padding:0 var(--pad) 28px}
+.portada .etiqueta{opacity:.85;margin-bottom:14px}
+.gigante{line-height:.82;font-size:clamp(70px,31vw,380px);margin-left:-.04em}
+.gigante .l{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em}
+.gigante .l span{display:inline-block}
+.portada .desde{font-family:var(--serif);font-style:italic;font-size:clamp(32px,7.4vw,92px);line-height:1;margin-top:.04em}
+.portada .desde em{color:var(--rojo);font-style:italic}
+.base{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px var(--pad) 22px;border-top:1px solid var(--linea);font-size:13.5px}
+.base div:nth-child(2){text-align:center}
+.base div:last-child{text-align:right}
+.base b{font-weight:600}
+@media (max-width:640px){.base{grid-template-columns:1fr auto}.base div:nth-child(2),.base .lg{display:none}}
+
+.cinta{background:var(--rojo);color:var(--cinta-t);overflow:hidden;white-space:nowrap;padding:16px 0}
+.cinta .rueda{display:inline-flex;gap:28px;font-size:clamp(26px,4.4vw,52px);line-height:1;animation:rueda 30s linear infinite;padding-right:28px}
+.cinta .rueda span{display:inline-flex;align-items:center;gap:28px}
+.cinta .rueda span::after{content:"✳";font-family:var(--texto);font-size:.55em}
+@keyframes rueda{to{transform:translateX(-50%)}}
+
+.claro-sec{background:var(--crema);color:var(--carbon)}
+.manifiesto{padding:clamp(80px,14vw,180px) var(--pad)}
+.manifiesto .etiqueta{color:var(--rojo-texto,var(--rojo));margin-bottom:28px}
+.manifiesto p.grande{font-family:var(--serif);font-size:clamp(34px,6.2vw,92px);line-height:1.04;letter-spacing:-.01em;max-width:17ch}
+.manifiesto p.grande em{color:var(--rojo-texto,var(--rojo))}
+.manifiesto .w{display:inline-block}
+
+.debate{padding:0 var(--pad) clamp(80px,12vw,160px)}
+.debate h2{font-size:clamp(42px,8.4vw,132px);line-height:.92;margin-bottom:clamp(28px,5vw,56px)}
+.debate h2 .serif{color:var(--rojo-texto,var(--rojo));font-size:.9em}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
+@media (max-width:760px){.dos{grid-template-columns:1fr}}
+.carta-foto{position:relative;border-radius:var(--radio);overflow:hidden;aspect-ratio:4/5;background:#222;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;cursor:pointer;border:0;text-align:left;isolation:isolate}
+.carta-foto img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.carta-foto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.86))}
+.carta-foto:hover img{transform:scale(1.04)}
+.carta-foto .num{position:absolute;top:18px;left:22px;font-family:var(--serif);font-style:italic;font-size:22px}
+.carta-foto h3{font-size:clamp(38px,5.6vw,72px);line-height:.92}
+.carta-foto p{max-width:34ch;opacity:.9;margin:10px 0 16px;font-size:15.5px}
+.carta-foto .pie-c{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.3);padding-top:14px;font-size:14px}
+.carta-foto .pie-c b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px}
+
+.carta{padding:clamp(80px,12vw,160px) var(--pad)}
+.carta-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(30px,5vw,60px)}
+.carta-top h2{font-size:clamp(60px,12vw,190px);line-height:.86}
+.carta-top h2 .serif{color:var(--rojo)}
+.carta-top p{max-width:32ch;font-size:14px;opacity:.7}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tab{border:0;cursor:pointer;border-radius:var(--radio-pill,999px);padding:10px 18px;min-height:44px;font-size:14.5px;font-weight:500;background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--crema) 30%,transparent)}
+.tab[aria-selected="true"]{background:var(--crema);color:var(--carbon);box-shadow:none}
+.lista{border-top:1px solid var(--linea)}
+.plato{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(14px,3vw,40px);padding:clamp(18px,2.6vw,28px) 0;border-bottom:1px solid var(--linea);cursor:pointer;position:relative}
+.plato::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--rojo);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.plato:hover::before,.plato:focus-visible::before{width:100%}
+.plato:focus-visible{outline:none}
+.plato .idx{font-family:var(--serif);font-style:italic;font-size:18px;opacity:.55;width:2.2ch}
+.plato h3{font-size:clamp(28px,5vw,64px);line-height:.98}
+.plato .precios{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13.5px;opacity:.75}
+.plato .precios b{font-weight:600}
+.mas{width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--crema) 40%,transparent);font-size:24px;cursor:pointer;transition:background .25s,box-shadow .25s,color .25s}
+.plato:hover .mas,.plato.lleva .mas{background:var(--rojo);color:var(--sobre);box-shadow:none}
+.plato.lleva .mas{font-size:17px;font-weight:600}
+.nota-carta{margin-top:22px;font-size:13.5px;opacity:.6;max-width:60ch}
+
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linea-o)}
+.cifra{padding:clamp(36px,6vw,80px) var(--pad);border-right:1px solid var(--linea-o)}
+.cifra:last-child{border-right:0}
+.cifra b{display:block;font-size:clamp(52px,9vw,140px);line-height:.9}
+.cifra span{display:block;margin-top:12px;font-size:14px;opacity:.7}
+@media (max-width:760px){.cifras{grid-template-columns:1fr}.cifra{border-right:0;border-bottom:1px solid var(--linea-o)}}
+
+.galeria{position:relative;padding:clamp(80px,12vw,160px) var(--pad);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,2vw,24px);align-items:start}
+.galeria figure{overflow:hidden;border-radius:var(--radio)}
+.galeria img{width:100%;height:100%;object-fit:cover}
+.galeria .g1{grid-column:1/6;aspect-ratio:3/4;margin-top:12vw}
+.galeria .g2{grid-column:6/13;aspect-ratio:4/3}
+.galeria .g3{grid-column:7/12;aspect-ratio:1/1;margin-top:-6vw}
+.galeria figcaption{font-size:12.5px;opacity:.55;margin-top:8px}
+.galeria .frase{grid-column:1/7;align-self:center;font-family:var(--serif);font-style:italic;font-size:clamp(28px,4.2vw,60px);line-height:1.08}
+.galeria .frase small{display:block;font-family:var(--texto);font-style:normal;font-size:13px;opacity:.6;margin-top:16px}
+@media (max-width:760px){
+  .galeria{grid-template-columns:1fr}
+  .galeria .g1,.galeria .g2,.galeria .g3,.galeria .frase{grid-column:1/-1;margin-top:0}
+  .galeria .g1{aspect-ratio:4/5}
+}
+
+.visita{padding:clamp(80px,12vw,160px) var(--pad);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,80px);align-items:end}
+@media (max-width:760px){.visita{grid-template-columns:1fr}}
+.visita h2{font-size:clamp(50px,8.6vw,136px);line-height:.9}
+.visita h2 .serif{color:var(--rojo-texto,var(--rojo))}
+.datos{display:grid;gap:22px}
+.dato{border-top:1px solid var(--linea-o);padding-top:14px}
+.dato .etiqueta{opacity:.55;display:block;margin-bottom:6px}
+.dato p{font-size:clamp(18px,2vw,22px);line-height:1.35}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.visita .pill.linea{color:var(--carbon);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--carbon) 40%,transparent)}
+
+footer{padding:clamp(60px,8vw,100px) 0 0;overflow:hidden}
+footer .fila{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:0 var(--pad) 30px;font-size:13px;opacity:.65}
+footer .fila p{max-width:52ch}
+footer .enorme{font-size:27vw;line-height:.8;white-space:nowrap;text-align:center;margin-bottom:-.06em}
+
+.orden-barra{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:70;transform:translate(-50%,160%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:14px;background:var(--crema);color:var(--carbon);border-radius:var(--radio-pill,999px);padding:8px 8px 8px 22px;box-shadow:0 20px 50px rgba(0,0,0,.45);width:min(440px,calc(100% - 24px))}
+.orden-barra.ver{transform:translate(-50%,0)}
+.orden-barra .t{flex:1;line-height:1.2;cursor:pointer}
+.orden-barra .t b{display:block;font-size:20px}
+.orden-barra .t small{font-size:13px;opacity:.65}
+
+.capa{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+.capa.ver{display:flex}
+.hoja{width:100%;max-width:520px;background:var(--crema);color:var(--carbon);border-radius:24px 24px 0 0;padding:26px 22px calc(24px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;animation:sube .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes sube{from{transform:translateY(100%)}}
-.wa-top{background:#075E54;color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
-.wa-top .av{width:38px;height:38px;border-radius:50%;background:var(--a);display:grid;place-items:center;font-weight:700}
-.wa-top small{display:block;opacity:.8;font-size:12.5px}
-.wa-chat{padding:18px 14px 8px;min-height:200px}
-.burbuja{margin-left:auto;max-width:86%;background:#DCF8C6;border-radius:12px 0 12px 12px;padding:10px 12px 18px;font-size:15.5px;white-space:pre-line;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1)}
-.burbuja time{position:absolute;right:10px;bottom:4px;font-size:11px;opacity:.55}
-.nota{font-size:13px;text-align:center;opacity:.7;padding:6px 18px 0}
-.hoja .acc{padding:14px 18px 22px;display:flex;gap:10px}
-.hoja .acc .btn{flex:1}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:760px){.capa{align-items:center}.hoja{border-radius:20px}}
+.hoja .etiqueta{color:var(--rojo-texto,var(--rojo))}
+.hoja h3{font-size:42px;line-height:.98;margin:6px 0 4px}
+.hoja .sub{font-family:var(--serif);font-style:italic;font-size:22px;opacity:.75;margin-bottom:10px}
+.op{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--linea-o)}
+.op b{display:block;font-weight:600;font-size:17px}
+.op small{font-family:var(--serif);font-style:italic;font-size:19px;opacity:.8}
+.paso{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.paso button{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;font-size:22px;background:color-mix(in srgb,var(--carbon) 9%,transparent)}
+.paso button.suma{background:var(--carbon);color:var(--crema)}
+.paso button:disabled{opacity:.3;cursor:default}
+.paso span{min-width:26px;text-align:center;font-weight:600;font-size:18px}
+.hoja .pill{width:100%;justify-content:center;margin-top:18px;min-height:54px;font-size:16px}
+.hoja .pill:disabled{opacity:.35}
+.hoja .total{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:16px;font-size:24px}
+.hoja .total.sin{font-family:var(--texto);text-transform:none;letter-spacing:0;font-weight:500;font-size:15px;opacity:.75}
+.hoja .vacia{padding:22px 0;text-align:center;opacity:.6}
+.cuando{margin-top:18px}
+.cuando p{font-weight:600;font-size:15px;margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:0;cursor:pointer;border-radius:999px;padding:10px 16px;min-height:44px;font-size:15px;font-weight:500;background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--carbon) 30%,transparent)}
+.chip[aria-pressed="true"]{background:var(--carbon);color:var(--crema);box-shadow:none}
+.enlace{display:block;width:100%;border:0;background:none;cursor:pointer;text-decoration:underline;padding:14px 0 0;font-size:15px}
+.wa{background:#e9e1d6;border-radius:16px;padding:16px 12px;margin-top:12px}
+.wa .burbuja{margin-left:auto;max-width:92%;background:#d9fdd3;color:#111;border-radius:12px 0 12px 12px;padding:10px 12px 20px;font-size:15px;white-space:pre-line;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.1);line-height:1.45}
+.wa time{position:absolute;right:10px;bottom:4px;font-size:11px;opacity:.55}
+.hoja .nota{font-size:13px;opacity:.6;text-align:center;margin-top:10px}
+
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
+
 <div class="aviso">Muestra hecha por <b>Vonoa Web</b> · No es la página oficial de Tacos al Pastor Fonseca</div>
-<header><span class="logo">Fonseca</span><a class="btn p chico" href="#lista">Pedir</a></header>
 
-<div class="hero">
-  <img src="fotos/pastor.jpg" alt="">
+<header id="cabeza">
+  <a class="marca d" href="#">Fonseca<i>.</i></a>
+  <nav>
+    <a class="ir" href="#carta">La carta</a>
+    <a class="ir" href="#visita">Cómo llegar</a>
+    <button class="pill rojo" id="btn-orden" type="button">Pedir <span class="n" id="n-orden">0</span></button>
+  </nav>
+</header>
+
+<main>
+<section class="portada" aria-label="Portada">
+  <div class="foto"><img src="fotos/noche.jpg" alt="Taquero junto al trompo de pastor de noche" id="foto-portada"></div>
   <div class="in">
-    <div class="kicker">Al pastor · Ladrón de Guevara</div>
-    <h1>Pastor, tortilla<br>recién hecha.</h1>
-    <p>Tacos al pastor y quesadillas con y sin carne. Haga su pedido para llevar sin hacer fila.</p>
-    <div class="estrellas"><b>★ 4.1</b> · 2,588 opiniones en Google</div>
-    <div class="acciones">
-      <a class="btn p" href="#lista">Armar mi pedido</a>
-      <a class="btn s" href="https://www.google.com/maps/search/Tacos+al+Pastor+Fonseca+Av+M%C3%A9xico+2047+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+    <p class="etiqueta">Tacos al pastor · Av. México, Ladrón de Guevara</p>
+    <h1 class="gigante d" aria-label="Pastor"><span class="l"><span>Pastor</span></span></h1>
+    <p class="desde">del <em>trompo</em> a su tortilla</p>
+  </div>
+  <div class="base">
+    <div><b>★ 4.1</b> · 2,588 opiniones<span class="lg"> en Google</span></div>
+    <div>Av. México 2047</div>
+    <div>Hasta las 10 p.m.</div>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div class="rueda d"><span>Al pastor</span><span>Tortilla recién hecha</span><span>Quesadilla con carne</span><span>Sin carne</span><span>Para llevar</span><span>Al pastor</span><span>Tortilla recién hecha</span><span>Quesadilla con carne</span><span>Sin carne</span><span>Para llevar</span></div></div>
+
+<div class="claro-sec">
+  <section class="manifiesto">
+    <p class="etiqueta">Taquería de barrio</p>
+    <p class="grande" id="manifiesto">Sobre Avenida México el trompo gira toda la tarde: la carne sale <em>dorada</em> del fuego, la tortilla sale <em>recién hecha</em> del comal y el taco llega a su mano en segundos.</p>
+  </section>
+
+  <section class="debate">
+    <h2 class="d">¿Taco <span class="serif">o</span> quesadilla?</h2>
+    <div class="dos">
+      <button class="carta-foto" type="button" data-plato="0,0">
+        <img src="fotos/corte.jpg" alt="" loading="lazy">
+        <span class="num">01</span>
+        <h3 class="d">Al pastor</h3>
+        <p>Del trompo directo a la tortilla recién hecha.</p>
+        <span class="pie-c"><span>Taco</span><b>+</b></span>
+      </button>
+      <button class="carta-foto" type="button" data-plato="0,1">
+        <img src="fotos/tortillas.jpg" alt="" loading="lazy">
+        <span class="num">02</span>
+        <h3 class="d">Quesadilla</h3>
+        <p>Con carne al pastor o nomás de queso, en tortilla hecha al momento.</p>
+        <span class="pie-c"><span>Con o sin carne</span><b>+</b></span>
+      </button>
     </div>
-  </div>
+  </section>
 </div>
 
-<section id="lista">
-  <h2>Arme su pedido</h2>
-  <p class="lead">Elija cuántos de cada uno. El pedido le llega ordenado al negocio por WhatsApp.</p>
-  <div class="lista" id="items"></div>
-  <div class="opciones"><h3>¿Para cuándo?</h3><div class="chips" id="chips"></div></div>
-</section>
-
-<div class="galeria"><img src="fotos/orden.jpg" alt="" loading="lazy"><img src="fotos/mesa.jpg" alt="" loading="lazy"></div>
-
-<section>
-  <div class="historia">
-    <div class="ano">Taquería de barrio</div>
-    <p>Cocina abierta, trompo a la vista y tortillas hechas al momento sobre Avenida México. De esas taquerías a las que la gente va desde niña.</p>
+<section class="carta" id="carta">
+  <div class="carta-top">
+    <h2 class="d">La <span class="serif">carta</span></h2>
+    <p>Toque lo que se le antoje para armar su pedido. Llega a la taquería por WhatsApp.</p>
   </div>
-  <blockquote>“Tortillas recién hechas y también tienen muy ricas Quesadillas con y sin carne.”<cite>— Opinión en Google Maps</cite></blockquote>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="lista" id="lista" role="tabpanel"></div>
+  <p class="nota-carta">Productos de ejemplo tomados de las opiniones en Google. La carta completa y los precios se confirman con la taquería.</p>
 </section>
 
-<section>
-  <h2>Dónde estamos</h2>
-  <p class="lead">Lo de siempre, ahora fácil de encontrar.</p>
-  <div class="donde">
-    <div class="fila"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div>Av. México 2047, Ladrón de Guevara, 44600 Guadalajara, Jal.</div></div>
-    <div class="fila"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div>Abierto hasta las 10 p.m. (según Google Maps)</div></div>
-    <a class="btn p" href="https://www.google.com/maps/search/Tacos+al+Pastor+Fonseca+Av+M%C3%A9xico+2047+Guadalajara" target="_blank" rel="noopener">Abrir en Google Maps</a>
+<div class="claro-sec">
+  <div class="cifras"><div class="cifra"><b class="d" data-cuenta="2588">2,588</b><span>Opiniones en Google Maps</span></div><div class="cifra"><b class="d" data-cuenta="4.1" data-decimal>4.1</b><span>Estrellas de calificación</span></div><div class="cifra"><b class="d" >#1</b><span>En el top de tacos al pastor de Vonoa Web</span></div></div>
+</div>
+
+<section class="galeria">
+  <figure class="g1" data-vel="-8"><img src="fotos/pina.jpg" alt="" loading="lazy"></figure>
+  <figure class="g2" data-vel="6"><img src="fotos/pastor.jpg" alt="" loading="lazy"></figure>
+  <blockquote class="frase">“Tortillas recién hechas y también tienen muy ricas Quesadillas con y sin carne.”<small>Opinión en Google Maps</small></blockquote>
+  <figure class="g3" data-vel="-4"><img src="fotos/mesa.jpg" alt="" loading="lazy"><figcaption>Fotos ilustrativas</figcaption></figure>
+</section>
+
+<div class="claro-sec">
+  <section class="visita" id="visita">
+    <h2 class="d">Av. <span class="serif">México</span> 2047</h2>
+    <div class="datos">
+      <div class="dato"><span class="etiqueta">Dirección</span><p>Av. México 2047, Ladrón de Guevara, 44600 Guadalajara, Jal.</p></div>
+      <div class="dato"><span class="etiqueta">Horario</span><p>Según Google Maps, abierto hasta las 10 p.m.</p></div>
+      <div class="acciones">
+        <a class="pill rojo" href="https://www.google.com/maps/search/Tacos+al+Pastor+Fonseca+Av+M%C3%A9xico+2047+Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
+        <button class="pill linea" type="button" id="btn-orden-2">Pedir para llevar</button>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="fila">
+    <p>Página de muestra hecha por <a href="https://vonoaweb.com" target="_blank" rel="noopener">Vonoa Web</a> para enseñar cómo podría verse la página de Tacos al Pastor Fonseca. Datos públicos de Google Maps; productos según opiniones de Google. Fotos ilustrativas de Pexels. Nada de lo que se arme en esta muestra se envía.</p>
+    <p>Guadalajara, Jalisco</p>
   </div>
-</section>
+  <div class="enorme d" aria-hidden="true">Fonseca</div>
+</footer>
 
-<p class="pie">Página de muestra hecha por <a href="https://vonoaweb.com" target="_blank" rel="noopener">Vonoa Web</a> para enseñar cómo podría verse la página de Tacos al Pastor Fonseca. Fotos ilustrativas de Pexels. Datos públicos de Google Maps; el horario y los productos se confirman con el negocio. Ningún pedido de esta muestra se envía.</p>
+<div class="orden-barra" id="barra" aria-live="polite">
+  <div class="t" id="barra-t"><b class="d" id="barra-total">$0</b><small id="barra-n"></small></div>
+  <button class="pill rojo" type="button" id="barra-ver">Ver mi pedido</button>
+</div>
 
-<div class="barra" id="barra"><div><b id="barra-t">0</b><small id="barra-s"></small></div><button class="btn p" id="enviar">Enviar por WhatsApp</button></div>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Vista previa del mensaje">
+<div class="capa" id="c-elige" role="dialog" aria-modal="true" aria-labelledby="e-titulo">
   <div class="hoja">
-    <div class="wa-top"><div class="av">F</div><div><b>Tacos al Pastor Fonseca</b><small>en línea</small></div></div>
-    <div class="wa-chat"><div class="burbuja" id="burbuja"></div></div>
-    <p class="nota">Así le llegaría el mensaje al negocio por WhatsApp. En esta muestra no se envía nada.</p>
-    <div class="acc"><button class="btn s" id="cerrar">Volver</button><button class="btn p" id="ok">Listo</button></div>
+    <span class="etiqueta">Agregar a su pedido</span>
+    <h3 class="d" id="e-titulo"></h3>
+    <p class="sub" id="e-sub"></p>
+    <div id="e-ops"></div>
+    <button class="pill rojo" type="button" id="e-listo">Listo</button>
   </div>
 </div>
 
+<div class="capa" id="c-orden" role="dialog" aria-modal="true" aria-labelledby="o-titulo">
+  <div class="hoja">
+    <span class="etiqueta">Para recoger</span>
+    <h3 class="d" id="o-titulo">Mi pedido</h3>
+    <p class="sub">Revise y ajuste antes de mandarla.</p>
+    <div id="o-lineas"></div>
+    <div class="cuando" id="o-cuando"></div>
+    <div class="total d"><span>Total</span><span id="o-total">$0</span></div>
+    <button class="pill rojo" type="button" id="o-mandar">Mandar por WhatsApp</button>
+    <button class="enlace" type="button" id="o-seguir">Seguir viendo la carta</button>
+  </div>
+</div>
+
+<div class="capa" id="c-wa" role="dialog" aria-modal="true" aria-labelledby="w-titulo">
+  <div class="hoja">
+    <span class="etiqueta">Vista previa</span>
+    <h3 class="d" id="w-titulo">Así le llega</h3>
+    <div class="wa"><div class="burbuja" id="burbuja"></div></div>
+    <p class="nota">En la página real, este mensaje se abre en WhatsApp con el número del negocio. En esta muestra no se envía nada.</p>
+    <button class="pill rojo" type="button" id="w-listo">Entendido</button>
+    <button class="enlace" type="button" id="w-volver">Volver a mi pedido</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
-const D = {"productos": [["Taco al pastor", "Tortilla recién hecha"], ["Quesadilla con carne", "Al pastor"], ["Quesadilla sin carne", "Solo queso"], ["Agua de horchata", "Vaso de litro"]], "opciones": ["Paso por él", "Lo como aquí"], "opc_t": "¿Para cuándo?", "opc_m": "Entrega:", "modo": "pedido", "unidad": "pieza", "unidad_pl": "piezas", "saludo": "¡Hola! Quiero hacer un pedido:"};
-const cant = D.productos.map(()=>0), elegidos = new Set();
-let opcion = null;
+const C = {"conPrecios": false, "sinPrecio": "Precio en el local", "pregunta": "¿Cuántos?", "palabra": "pedido", "unidad": ["cosa", "cosas"], "barraSin": "El precio se lo confirman por WhatsApp", "totalSin": "Se confirma por WhatsApp", "totalEt": "Total", "vacia": "Todavía no hay nada aquí. Toque algo de la carta.", "verMi": "Ver mi pedido", "agregarA": "Agregar a su pedido", "ordenEt": "Para recoger", "ordenT": "Mi pedido", "seguir": "Seguir viendo la carta", "volver": "Volver a mi pedido", "cierre": null, "cuando": ["¿Cómo lo quiere?", ["Paso por él", "Lo como aquí"], "Entrega:"], "saludo": "¡Buenas! Quiero un pedido:", "secciones": [{"tab": "Del trompo", "platos": [{"nombre": "Taco al pastor", "desc": "En tortilla recién hecha", "opciones": [["Taco", null]]}, {"nombre": "Quesadilla", "desc": "Con carne al pastor o sin carne", "pregunta": "¿Con o sin carne?", "opciones": [["Con carne", null], ["Sin carne", null]]}]}, {"tab": "Para tomar", "platos": [{"nombre": "Agua fresca", "desc": "Del día", "opciones": [["Vaso", null]]}]}]};
+const SECCIONES = C.secciones;
 const $ = id => document.getElementById(id);
-D.productos.forEach(([n,d],i)=>{
-  const el = document.createElement('div'); el.className='item';
-  const der = D.modo==='pedido'
-    ? `<div class="cont"><button aria-label="Quitar ${n}">−</button><span>0</span><button class="mas" aria-label="Agregar ${n}">+</button></div>`
-    : `<div class="elige" aria-hidden="true"></div>`;
-  el.innerHTML = `<div><h3>${n}</h3>${d?`<small>${d}</small>`:''}</div>${der}`;
-  if(D.modo==='pedido'){
-    const [menos,,mas] = el.querySelector('.cont').children, num = el.querySelector('.cont span');
-    mas.onclick = ()=>{cant[i]++; num.textContent=cant[i]; el.classList.add('on'); pintar();};
-    menos.onclick = ()=>{if(cant[i]){cant[i]--; num.textContent=cant[i]; el.classList.toggle('on',cant[i]>0); pintar();}};
-  } else {
-    el.style.cursor='pointer'; el.setAttribute('role','checkbox'); el.tabIndex=0;
-    const t = ()=>{elegidos.has(i)?elegidos.delete(i):elegidos.add(i); el.classList.toggle('on'); el.setAttribute('aria-checked',elegidos.has(i)); pintar();};
-    el.onclick=t; el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}};
-  }
-  $('items').appendChild(el);
-});
-D.opciones.forEach(o=>{
-  const b=document.createElement('button'); b.className='chip'; b.textContent=o;
-  b.onclick=()=>{document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on')); b.classList.add('on'); opcion=o; pintar();};
-  $('chips').appendChild(b);
-});
-function total(){return D.modo==='pedido'?cant.reduce((a,b)=>a+b,0):elegidos.size}
-function pintar(){
-  const n=total();
-  $('barra').classList.toggle('ver',n>0);
-  if(D.modo==='pedido'){$('barra-t').textContent=`${n} ${n===1?D.unidad:D.unidad_pl}`;}
-  else{$('barra-t').textContent=`${n} ${n===1?'servicio':'servicios'}`;}
-  $('barra-s').textContent=opcion||D.opc_t;
+const orden = new Map();
+const plato = (s, p) => SECCIONES[s].platos[p];
+const clave = (s, p, o) => `${s}|${p}|${o}`;
+const info = k => { const [s, p, o] = k.split('|').map(Number); const pl = plato(s, p); const [tam, precio] = pl.opciones[o]; return {nombre: pl.nombre, tam, precio, solo: pl.opciones.length === 1, corto: pl.corto}; };
+const nombreLargo = i => i.solo ? i.nombre : i.corto ? i.tam : `${i.nombre} · ${i.tam.toLowerCase()}`;
+const precioTxt = p => p == null ? C.sinPrecio : `$${p}`;
+function cuentas(){ let total = 0, cosas = 0; orden.forEach((n, k) => { total += (info(k).precio || 0) * n; cosas += n; }); return {total, cosas}; }
+const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cuando = null;
+
+let seccion = 0;
+function pintarTabs(){
+  const t = $('tabs'); t.innerHTML = ''; t.hidden = SECCIONES.length < 2;
+  SECCIONES.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab'; b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = s.tab;
+    b.setAttribute('aria-selected', i === seccion);
+    b.onclick = () => { seccion = i; pintarTabs(); pintarLista(true); };
+    t.appendChild(b);
+  });
 }
-$('enviar').onclick=()=>{
-  let lineas;
-  if(D.modo==='pedido') lineas=D.productos.map(([n],i)=>cant[i]?`• ${cant[i]} × ${n}`:null).filter(Boolean);
-  else lineas=[...elegidos].map(i=>`• ${D.productos[i][0]}`);
-  const h=new Date(); const hora=h.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
-  $('burbuja').innerHTML=`${D.saludo}\n\n${lineas.join('\n')}\n\n${D.opc_m} ${opcion||'—'}\n\nNombre: (su nombre)<time>${hora}</time>`;
-  $('modal').classList.add('ver');
-};
-$('cerrar').onclick=$('ok').onclick=()=>$('modal').classList.remove('ver');
-$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('ver')};
-pintar();
+function cuantosDe(s, p){ let n = 0; plato(s, p).opciones.forEach((_, o) => n += orden.get(clave(s, p, o)) || 0); return n; }
+function pintarLista(animar){
+  const box = $('lista'); box.innerHTML = '';
+  SECCIONES[seccion].platos.forEach((pl, p) => {
+    const n = cuantosDe(seccion, p);
+    const row = document.createElement('div');
+    row.className = 'plato' + (n ? ' lleva' : ''); row.tabIndex = 0; row.setAttribute('role', 'button');
+    row.setAttribute('aria-label', `Agregar ${pl.nombre}`);
+    const linea = pl.desc ? `<span>${pl.desc}</span>` : pl.opciones.map(([t, pr]) => `<span>${t}${pr != null ? ` <b>$${pr}</b>` : ''}</span>`).join('');
+    row.innerHTML = `<span class="idx">${String(p + 1).padStart(2, '0')}</span>
+      <div><h3 class="d">${pl.nombre}</h3><div class="precios">${linea}</div></div>
+      <span class="mas" aria-hidden="true">${n ? n : '+'}</span>`;
+    const abrirPlato = () => elegir(seccion, p);
+    row.onclick = abrirPlato;
+    row.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirPlato(); } };
+    box.appendChild(row);
+  });
+  if (animar && window.gsap && !reducido) gsap.from('#lista .plato', {y: 24, opacity: 0, duration: .6, stagger: .04, ease: 'power3.out'});
+}
+
+function contador(k){
+  const w = document.createElement('div'); w.className = 'paso';
+  w.innerHTML = `<button type="button">−</button><span></span><button type="button" class="suma">+</button>`;
+  const [menos, num, mas] = w.children; const nom = nombreLargo(info(k));
+  menos.setAttribute('aria-label', `Quitar uno: ${nom}`); mas.setAttribute('aria-label', `Agregar uno: ${nom}`);
+  const pinta = () => { const n = orden.get(k) || 0; num.textContent = n; menos.disabled = !n; };
+  const set = n => { n ? orden.set(k, n) : orden.delete(k); pinta(); actualizar(); };
+  mas.onclick = () => set((orden.get(k) || 0) + 1);
+  menos.onclick = () => set(Math.max(0, (orden.get(k) || 0) - 1));
+  pinta(); return w;
+}
+function renglon(k, largo){
+  const i = info(k);
+  const r = document.createElement('div'); r.className = 'op';
+  r.innerHTML = `<div><b>${largo ? nombreLargo(i) : i.tam}</b><small>${precioTxt(i.precio)}${largo && i.precio != null ? ' c/u' : ''}</small></div>`;
+  r.appendChild(contador(k)); return r;
+}
+function elegir(s, p){
+  const pl = plato(s, p);
+  $('e-titulo').textContent = pl.nombre;
+  $('e-sub').textContent = pl.pregunta || C.pregunta;
+  $('e-ops').innerHTML = '';
+  pl.opciones.forEach((_, o) => $('e-ops').appendChild(renglon(clave(s, p, o), false)));
+  abrir('c-elige');
+}
+function pintarCuando(){
+  const box = $('o-cuando'); if (!C.cuando) { box.hidden = true; return; }
+  box.innerHTML = `<p>${C.cuando[0]}</p><div class="chips"></div>`;
+  C.cuando[1].forEach(t => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t;
+    b.setAttribute('aria-pressed', t === cuando);
+    b.onclick = () => { cuando = t; pintarCuando(); };
+    box.querySelector('.chips').appendChild(b);
+  });
+}
+function verOrden(){
+  const box = $('o-lineas'); box.innerHTML = '';
+  if (!orden.size) box.innerHTML = `<p class="vacia">${C.vacia}</p>`;
+  [...orden.keys()].forEach(k => box.appendChild(renglon(k, true)));
+  pintarCuando();
+  abrir('c-orden');
+}
+function mandar(){
+  const {total} = cuentas();
+  const lineas = [...orden].map(([k, n]) => { const i = info(k); return `• ${n} × ${nombreLargo(i)}${i.precio != null ? ` ($${i.precio * n})` : ''}`; });
+  const hora = new Date().toLocaleTimeString('es-MX', {hour: 'numeric', minute: '2-digit'});
+  const partes = [C.saludo, '', ...lineas, ''];
+  if (C.conPrecios) partes.push(`Total aprox.: $${total}`);
+  if (C.cuando) partes.push(`${C.cuando[2]} ${cuando || '(por definir)'}`);
+  if (C.cierre) partes.push(C.cierre);
+  partes.push('', 'Nombre: (su nombre)');
+  $('burbuja').innerHTML = partes.join('\n') + `<time>${hora}</time>`;
+  abrir('c-wa');
+}
+let lenis = null;
+function abrir(id){ cerrar(); $(id).classList.add('ver'); lenis && lenis.stop(); document.body.style.overflow = 'hidden'; }
+function cerrar(){ document.querySelectorAll('.capa.ver').forEach(c => c.classList.remove('ver')); lenis && lenis.start(); document.body.style.overflow = ''; }
+function actualizar(){
+  const {total, cosas} = cuentas();
+  $('barra').classList.toggle('ver', cosas > 0);
+  $('barra-total').textContent = C.conPrecios ? `$${total}` : `${cosas} ${cosas === 1 ? C.unidad[0] : C.unidad[1]}`;
+  $('barra-n').textContent = C.conPrecios ? `${cosas} ${cosas === 1 ? 'cosa' : 'cosas'} en su ${C.palabra}` : C.barraSin;
+  $('o-total').textContent = C.conPrecios ? `$${total}` : C.totalSin;
+  $('o-total').parentNode.classList.toggle('sin', !C.conPrecios);
+  $('o-mandar').disabled = !cosas;
+  $('n-orden').textContent = cosas; $('n-orden').classList.toggle('si', cosas > 0);
+  pintarLista(false);
+}
+const irACarta = () => lenis ? lenis.scrollTo('#carta', {offset: -70}) : $('carta').scrollIntoView({behavior: 'smooth'});
+
+$('e-listo').onclick = cerrar;
+$('o-seguir').onclick = () => { cerrar(); irACarta(); };
+$('o-mandar').onclick = mandar;
+$('w-listo').onclick = cerrar;
+$('w-volver').onclick = verOrden;
+$('barra-ver').onclick = verOrden;
+$('barra-t').onclick = verOrden;
+const pedir = () => cuentas().cosas ? verOrden() : irACarta();
+$('btn-orden').onclick = pedir; $('btn-orden-2').onclick = pedir;
+document.querySelectorAll('[data-plato]').forEach(b => b.onclick = () => { const [s, p] = b.dataset.plato.split(',').map(Number); elegir(s, p); });
+document.querySelectorAll('.capa').forEach(c => c.addEventListener('click', e => { if (e.target === c) cerrar(); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+pintarTabs(); pintarLista(false); actualizar();
+
+const cabeza = $('cabeza');
+addEventListener('scroll', () => cabeza.classList.toggle('solido', scrollY > innerHeight * .7), {passive: true});
+
+if (window.gsap && window.ScrollTrigger && !reducido){
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis){
+    lenis = new Lenis({lerp: .1});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  }
+  gsap.from('#foto-portada', {scale: 1.18, duration: 2.4, ease: 'power3.out'});
+  gsap.from('.gigante .l span', {yPercent: 105, duration: 1.2, ease: 'power4.out', delay: .2});
+  gsap.from('.portada .desde, .portada .etiqueta, .base > div', {y: 24, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out', delay: .6});
+  gsap.to('.portada .foto', {yPercent: 12, ease: 'none', scrollTrigger: {trigger: '.portada', start: 'top top', end: 'bottom top', scrub: true}});
+  const m = $('manifiesto');
+  m.innerHTML = m.innerHTML.replace(/(<em>.*?<\/em>|[^\s<]+)/g, '<span class="w">$1</span>');
+  gsap.fromTo('#manifiesto .w', {opacity: .14}, {opacity: 1, stagger: .05, ease: 'none',
+    scrollTrigger: {trigger: m, start: 'top 80%', end: 'bottom 45%', scrub: true}});
+  gsap.utils.toArray('.debate h2, .carta-top h2, .visita h2').forEach(h => gsap.from(h, {y: 60, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: {trigger: h, start: 'top 85%'}}));
+  gsap.utils.toArray('.carta-foto').forEach((c, i) => {
+    gsap.from(c, {y: 80, opacity: 0, duration: 1.1, delay: i * .1, ease: 'power3.out', scrollTrigger: {trigger: c, start: 'top 88%'}});
+    gsap.to(c.querySelector('img'), {yPercent: -8, ease: 'none', scrollTrigger: {trigger: c, start: 'top bottom', end: 'bottom top', scrub: true}});
+  });
+  gsap.from('#lista .plato', {y: 30, opacity: 0, duration: .8, stagger: .05, ease: 'power3.out', scrollTrigger: {trigger: '#lista', start: 'top 85%'}});
+  gsap.utils.toArray('[data-cuenta]').forEach(el => {
+    const fin = parseFloat(el.dataset.cuenta), dec = 'decimal' in el.dataset, desde = +(el.dataset.desde || 0), suf = el.dataset.suf || '', o = {v: desde};
+    gsap.to(o, {v: fin, duration: 1.8, ease: 'power2.out', scrollTrigger: {trigger: el, start: 'top 85%'},
+      onUpdate: () => el.textContent = (dec ? o.v.toFixed(1) : (fin >= 1000 && !desde ? Math.round(o.v).toLocaleString('en-US') : Math.round(o.v))) + suf});
+  });
+  gsap.utils.toArray('.galeria [data-vel]').forEach(f => {
+    gsap.from(f, {clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'power4.out', scrollTrigger: {trigger: f, start: 'top 85%'}});
+    gsap.to(f, {y: () => +f.dataset.vel * 12, ease: 'none', scrollTrigger: {trigger: '.galeria', start: 'top bottom', end: 'bottom top', scrub: true}});
+  });
+  gsap.from('.galeria .frase', {y: 40, opacity: 0, duration: 1.2, ease: 'power3.out', scrollTrigger: {trigger: '.galeria .frase', start: 'top 85%'}});
+  gsap.from('footer .enorme', {yPercent: 40, opacity: 0, duration: 1.4, ease: 'power4.out', scrollTrigger: {trigger: 'footer', start: 'top 80%'}});
+}
 </script>
 </body>
 </html>
